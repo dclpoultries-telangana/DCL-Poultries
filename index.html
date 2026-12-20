@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b1d">
-  <title>DCL Poultries | Broiler Poultry Farm in Thurat, Nizamabad</title>
-  <meta name="description" content="DCL Poultries is a conventional open-shed broiler poultry farm in Thurat, Yergatla, Nizamabad, Telangana. Contact us for live broiler availability, rates, bulk enquiries and farm leasing.">
-  <meta property="og:title" content="DCL Poultries | Quality Poultry. Reliable Supply.">
-  <meta property="og:description" content="A conventional open-shed broiler poultry farm in Thurat, Nizamabad, Telangana.">
+  <title>DCL Poultries | Broiler Poultry Farms in Telangana</title>
+  <meta name="description" content="DCL Poultries runs two broiler poultry farms in Telangana: Thurat, Yergatla, Nizamabad and Thimmapur, Ibrahimpatnam, Jagtial. Contact us for live broiler availability, rates, bulk enquiries and farm leasing.">
+  <meta property="og:title" content="DCL Poultries, Telangana | Quality Poultry. Reliable Supply.">
+  <meta property="og:description" content="Two broiler poultry farms in Telangana, at Thurat, Nizamabad and Thimmapur, Jagtial.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,9 +33,11 @@
     .site-header{position:sticky;top:0;z-index:50;background:rgba(245,244,236,.91);backdrop-filter:blur(18px);border-bottom:1px solid rgba(16,43,29,.09)}
     .nav-wrap{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
-    .brand img{width:auto;height:55px;max-width:160px;object-fit:contain}
+    .brand img{width:auto;height:55px;max-width:160px;object-fit:contain;flex:none}
     .brand-fallback{display:none;font:800 1.18rem Manrope,sans-serif;letter-spacing:-.05em;color:var(--forest)}
     .brand-fallback span{color:var(--green)}
+    .brand-title{font:800 1.05rem Manrope,sans-serif;color:var(--forest);letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+    @media(max-width:520px){.brand-title{font-size:.86rem;white-space:normal}}
     .nav-links{display:flex;align-items:center;gap:5px}
     .nav-links a{padding:11px 13px;border-radius:999px;text-decoration:none;color:#405347;font-size:.91rem;font-weight:700;transition:.25s}
     .nav-links a:hover{background:#e8eddf;color:var(--forest)}
@@ -43,8 +45,17 @@
     .nav-links .nav-cta:hover{background:var(--green);color:#fff}
     .menu-toggle{display:none;border:1px solid var(--line);background:var(--paper);width:44px;height:44px;border-radius:50%;font-size:1.3rem;color:var(--forest)}
     .hero{position:relative;isolation:isolate;min-height:650px;margin:26px auto 0;border-radius:34px;overflow:hidden;background:var(--forest);display:flex;align-items:center}
-    .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.1s ease}
+    .hero-image.active{opacity:1}
     .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,18,.91) 0%,rgba(8,28,18,.72) 48%,rgba(8,28,18,.19) 100%),linear-gradient(0deg,rgba(8,28,18,.35),transparent 45%)}
+    .hero-dots{position:absolute;left:0;right:0;bottom:22px;z-index:1;display:flex;justify-content:center;gap:9px}
+    .hero-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:none;background:rgba(255,255,255,.4);cursor:pointer}
+    .hero-dots button.active{background:var(--gold)}
+    .hero-nav{position:absolute;top:50%;z-index:1;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(8,28,18,.35);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+    .hero-nav.prev{left:18px}
+    .hero-nav.next{right:18px}
+    @media(max-width:700px){.hero-nav{display:none}}
+    @media(prefers-reduced-motion:reduce){.hero-image{transition:none}}
     .hero-content{padding:82px clamp(26px,7vw,88px);max-width:760px;color:#fff}
     .eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;font-weight:800;color:var(--lime)}
     .eyebrow:before{content:"";width:26px;height:2px;background:var(--gold)}
@@ -127,7 +138,10 @@
     .provider-strip{margin-top:25px;padding-top:20px;border-top:1px solid #d3ddca}
     .provider-strip p{font-size:.84rem}
     .provider-logos{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
-    .provider-logos img{max-width:105px;max-height:48px;object-fit:contain;background:#fff;padding:7px;border-radius:9px}
+    .provider-logos img{max-width:190px;max-height:92px;object-fit:contain;background:#fff;padding:6px;border-radius:9px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .gallery-grid img{width:100%;height:210px;object-fit:cover;border-radius:18px}
+    @media(max-width:700px){.gallery-grid{grid-template-columns:1fr 1fr}.gallery-grid img{height:160px}}
     .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     details{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px 20px}
     summary{cursor:pointer;font-weight:800;color:var(--forest)}
@@ -147,8 +161,9 @@
     .form-note{font-size:.76rem!important;margin:0}
     .footer{padding:35px 0 100px;color:var(--muted);font-size:.85rem}
     .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
-    .floating-wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#20b765;color:white;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.2);font-size:1.65rem;transition:.25s}
+    .floating-wa{position:fixed;right:22px;bottom:22px;z-index:60;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#20b765;color:white;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.25s}
     .floating-wa:hover{transform:translateY(-4px) scale(1.04)}
+    .floating-wa svg{width:30px;height:30px;fill:#fff}
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
     .reveal.visible{opacity:1;transform:none}
     .muted-small{font-size:.78rem;color:var(--muted)}
@@ -210,20 +225,45 @@
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
-    "@type":"LocalBusiness",
-    "name":"DCL Poultries",
-    "telephone":"+91 83096 11593",
-    "email":"dclpoultrys@gmail.com",
-    "url":"https://dclpoultries-telangana.github.io/DCL-Poultries/",
-    "address":{
-      "@type":"PostalAddress",
-      "streetAddress":"Thurat, Yergatla",
-      "addressLocality":"Nizamabad",
-      "addressRegion":"Telangana",
-      "postalCode":"503225",
-      "addressCountry":"IN"
-    },
-    "hasMap":"https://maps.google.com/?cid=3457932941178781851"
+    "@graph":[
+      {
+        "@type":"LocalBusiness",
+        "name":"DCL Poultries",
+        "telephone":"+91 83096 11593",
+        "email":"dclpoultrys@gmail.com",
+        "url":"https://dclpoultries-telangana.github.io/DCL-Poultries/",
+        "address":{
+          "@type":"PostalAddress",
+          "streetAddress":"Thurat, Yergatla",
+          "addressLocality":"Nizamabad",
+          "addressRegion":"Telangana",
+          "postalCode":"503225",
+          "addressCountry":"IN"
+        },
+        "hasMap":"https://maps.google.com/?cid=3457932941178781851"
+      },
+      {
+        "@type":"LocalBusiness",
+        "name":"Rajeshuni Rajesh Poultry Farm",
+        "telephone":"+91 83096 11593",
+        "email":"dclpoultrys@gmail.com",
+        "address":{
+          "@type":"PostalAddress",
+          "streetAddress":"Thimmapur, Ibrahimpatnam mandal",
+          "addressLocality":"Jagtial",
+          "addressRegion":"Telangana",
+          "postalCode":"505327",
+          "addressCountry":"IN"
+        },
+        "geo":{
+          "@type":"GeoCoordinates",
+          "latitude":18.913278,
+          "longitude":78.624972
+        },
+        "hasMap":"https://www.google.com/maps/search/?api=1&query=18.913278,78.624972",
+        "foundingDate":"2018"
+      }
+    ]
   }
   </script>
 </head>
@@ -238,14 +278,16 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="DCL Poultries home">
-        <img src="images/logo.webp" alt="DCL Poultries" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="brand-fallback">DCL <span>POULTRIES</span></span>
+        <img src="images/logo.png" alt="DCL Poultries">
+        <span class="brand-title">DCL Poultries,<br>Telangana</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#founder">Management</a>
         <a href="#about">About</a>
-        <a href="#farm">Our farm</a>
+        <a href="#farm">Our farms</a>
         <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
         <a href="#rates">Rates</a>
         <a href="#lease">Farm lease</a>
         <a class="nav-cta" href="#contact">Contact us</a>
@@ -255,43 +297,79 @@
 
   <main id="home">
     <div class="container">
-      <section class="hero" aria-label="DCL Poultries introduction">
-        <img class="hero-image" src="images/farm-shed.webp" alt="Open-sided poultry shed at DCL Poultries" fetchpriority="high">
+      <section class="hero" aria-label="DCL Poultries introduction" id="heroSlider">
+        <img class="hero-image active" src="images/farm-shed.webp" alt="Open-sided poultry shed at DCL Poultries" fetchpriority="high">
+        <img class="hero-image" src="images/broiler.webp" alt="Broiler chickens at the farm">
+        <img class="hero-image" src="images/chicks.webp" alt="Chicks being reared at the farm">
+        <img class="hero-image" src="images/fresh-chicken.webp" alt="Fresh chicken ready for supply">
+        <img class="hero-image" src="images/rooster.webp" alt="Rooster on the farm at sunrise">
+        <button class="hero-nav prev" id="heroPrev" aria-label="Previous photo">‹</button>
+        <button class="hero-nav next" id="heroNext" aria-label="Next photo">›</button>
+        <div class="hero-dots" id="heroDots"></div>
         <div class="hero-content">
-          <span class="eyebrow">Poultry farming · Thurat, Nizamabad</span>
+          <span class="eyebrow">Poultry farming · Telangana</span>
           <h1>Quality poultry.<br>Reliable supply.</h1>
-          <p>DCL Poultries is a conventional broiler poultry farm operating from one large open-sided shed in Thurat, Nizamabad, Telangana. Contact us for stock availability, current rates and bulk enquiries.</p>
+          <p>DCL Poultries runs two broiler poultry farms in Telangana &mdash; Thurat, Nizamabad and Thimmapur, Jagtial. Contact us for stock availability, current rates and bulk enquiries.</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="tel:+918309611593">Call for today's rate <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-light" href="#farm">Explore our farm</a>
+            <a class="btn btn-light" href="#farm">Explore our farms</a>
           </div>
           <div class="hero-note"><span class="live-dot"></span> Direct farm enquiries · Call before visiting</div>
         </div>
       </section>
 
       <div class="stats reveal" aria-label="Farm information">
-        <div class="stat"><strong data-count="8000">8,000</strong><span>Bird capacity per batch*</span></div>
-        <div class="stat"><strong data-count="48000">48,000</strong><span>Approx. annual production*</span></div>
-        <div class="stat"><strong>1</strong><span>Large open-sided farm shed</span></div>
-        <div class="stat"><strong>24/7</strong><span>Phone enquiries</span></div>
+        <div class="stat"><strong>2</strong><span>Poultry farm locations in Telangana</span></div>
+        <div class="stat"><strong data-count="14000">14,000</strong><span>Combined bird capacity per batch*</span></div>
+        <div class="stat"><strong data-count="84000">84,000</strong><span>Combined approx. annual production*</span></div>
+        <div class="stat"><strong>₹1.6&ndash;2.5Cr</strong><span>Combined annual revenue potential from broilers, approx.*</span></div>
       </div>
-      <p class="muted-small" style="margin:12px 5px 0">*Capacity and annual production figures supplied by the business. Confirm current availability directly with the farm.</p>
+      <p class="muted-small" style="margin:12px 5px 0">*Capacity, production and broiler revenue figures are estimates supplied by the business, and exclude running costs such as bills and maintenance. Country chicken revenue is separate and not included in this figure. Confirm current availability directly with the farm.</p>
     </div>
+
+    <section id="founder">
+      <div class="container about-grid reveal">
+        <div class="about-photo" style="min-height:420px">
+          <img src="images/founder-sai-vivek.webp" alt="Danam Sai Vivek, Managing Director of DCL Poultries" loading="lazy">
+          <div class="photo-label">Danam Sai Vivek · Managing Director</div>
+        </div>
+        <div class="about-copy">
+          <span class="kicker">Managing Director</span>
+          <h2>Danam Sai Vivek</h2>
+          <p>Danam Sai Vivek is the Managing Director of DCL Poultries and also manages the Rajeshuni Rajesh Poultry Farm at Thimmapur, Jagtial. He is a civil engineering graduate with site engineering experience at 4K Sports Infrastructure Pvt. Ltd. and the Aveli Group on school-improvement works across Telangana.</p>
+          <p>Alongside his civil engineering background, he oversees both poultry farms end to end &mdash; day-to-day operations, chick supply coordination with our providers, and leasing and supply enquiries.</p>
+          <div class="callout">Reach out by email at <a href="mailto:dclpoultrys@gmail.com" style="color:var(--forest);font-weight:700">dclpoultrys@gmail.com</a>, or visit his <a href="https://www.linkedin.com/in/danam-sai-vivek-092815225/" target="_blank" rel="noopener" style="color:var(--forest);font-weight:700">LinkedIn profile ↗</a>.</div>
+        </div>
+      </div>
+
+      <div class="container about-grid reveal" style="margin-top:56px">
+        <div class="about-copy">
+          <span class="kicker">Founder &middot; DCL Poultries</span>
+          <h2>Danam Laxman</h2>
+          <p>Danam Laxman founded DCL Poultries at Thurat, Yergatla, Nizamabad, and owns the farm together with Danam Sai Vivek.</p>
+          <div class="callout">For DCL Poultries enquiries, reach the farm at <a href="mailto:dclpoultrys@gmail.com" style="color:var(--forest);font-weight:700">dclpoultrys@gmail.com</a> or <a href="tel:+918309611593" style="color:var(--forest);font-weight:700">+91 83096 11593</a>.</div>
+        </div>
+        <div class="about-photo" style="min-height:420px">
+          <img src="images/founder-laxman.webp" alt="Danam Laxman, Founder of DCL Poultries" loading="lazy">
+          <div class="photo-label">Danam Laxman · Founder, DCL Poultries</div>
+        </div>
+      </div>
+    </section>
 
     <section id="about">
       <div class="container about-grid reveal">
         <div class="about-copy">
           <span class="kicker">About DCL Poultries</span>
-          <h2>A local poultry farm built around dependable supply.</h2>
-          <p>DCL Poultries is located at Thurat, Yergatla, in Nizamabad district, Telangana. The farm raises broiler chickens in one large conventional open-sided poultry shed.</p>
-          <p>We welcome enquiries from customers and bulk buyers in and around the region. Call us to check available stock, bird sizes, current rates and order requirements.</p>
+          <h2>Two local poultry farms built around dependable supply.</h2>
+          <p>DCL Poultries operates from Thurat, Yergatla, in Nizamabad district, Telangana, owned by Danam Laxman and Danam Sai Vivek. A second farm, Rajeshuni Rajesh Poultry Farm, operates at Thimmapur, Ibrahimpatnam mandal, Jagtial district, founded by Rajeshuni Rajesh and managed by Danam Sai Vivek. Both farms raise broiler chickens in conventional open-sided poultry sheds.</p>
+          <p>We welcome enquiries from customers and bulk buyers in and around the region. Call or email us to check available stock, bird sizes, current rates and order requirements.</p>
           <ul class="check-list">
-            <li>One large conventional open-shed poultry farm</li>
-            <li>Approximate capacity of 8,000 birds per batch</li>
+            <li>Two conventional open-shed poultry farms in Telangana</li>
+            <li>Combined capacity of about 14,000 birds per batch</li>
             <li>Enquiries for broiler stock and bulk requirements</li>
-            <li>Farm space available for annual lease</li>
+            <li>Farm space available for annual lease at both locations</li>
           </ul>
-          <div class="callout">For accurate availability and pricing, please contact the farm directly before arranging collection or a visit.</div>
+          <div class="callout">For accurate availability and pricing, please contact us directly before arranging collection or a visit.</div>
         </div>
         <div class="about-photo">
           <img src="images/broiler.webp" alt="Broiler chickens at DCL Poultries" loading="lazy">
@@ -303,12 +381,12 @@
     <section id="farm">
       <div class="container reveal">
         <div class="section-head">
-          <div><span class="kicker">Our farm</span><h2>One large open-sided poultry shed.</h2><p class="section-intro">Our farm follows a conventional open-shed broiler setup. The images below should represent the actual shed, birds and equipment at the farm.</p></div>
+          <div><span class="kicker">Our farms</span><h2>Two open-sided poultry sheds.</h2><p class="section-intro">Both farms follow a conventional open-shed broiler setup. The images below represent the DCL Poultries shed, birds and equipment.</p></div>
         </div>
         <div class="farm-grid">
           <article class="farm-main">
             <img src="images/farm-shed.webp" alt="Exterior or interior view of the open-sided poultry shed" loading="lazy">
-            <div class="farm-caption"><h3>Open-shed farm setup</h3><p>A single large poultry shed with an open-sided structure.</p></div>
+            <div class="farm-caption"><h3>DCL Poultries &middot; open-shed setup</h3><p>Thurat, Yergatla, Nizamabad, Telangana 503225 &middot; approx. 8,000 birds per batch, 48,000 per year.</p></div>
           </article>
           <div class="farm-side">
             <article class="farm-side-card">
@@ -316,12 +394,25 @@
               <div class="farm-caption"><h3>Bird growth</h3><p>From chicks through the broiler rearing cycle.</p></div>
             </article>
             <article class="farm-side-card">
-              <img src="images/broiler-strong.webp" alt="Broiler birds" loading="lazy">
+              <img src="images/broiler-eating.webp" alt="Broiler birds" loading="lazy">
               <div class="farm-caption"><h3>Broiler flock</h3><p>Ask us about current bird size and stock.</p></div>
             </article>
           </div>
         </div>
-        <div class="callout" style="margin-top:18px">This is a conventional open-sided shed, not an environmentally controlled or climate-controlled poultry house. Specific equipment and farm practices can be confirmed during a visit.</div>
+
+        <div class="section-head" style="margin-top:60px">
+          <div><span class="kicker">Second location</span><h2>Rajeshuni Rajesh Poultry Farm.</h2><p class="section-intro">A broiler poultry farm at Thimmapur, Ibrahimpatnam mandal, Jagtial district, Telangana 505327, founded by Rajeshuni Rajesh in 2018 and managed by Danam Sai Vivek.</p></div>
+        </div>
+        <div class="farm-grid" style="grid-template-columns:1fr">
+          <article class="farm-main" style="min-height:260px;display:flex;align-items:center">
+            <img src="images/farm2-shed.webp" alt="Open-sided poultry shed interior" loading="lazy">
+            <div class="farm-caption" style="padding:clamp(24px,4vw,44px)">
+              <h3 style="color:#fff">Thimmapur, Ibrahimpatnam, Jagtial, 505327</h3>
+              <p style="color:#d1dfd2;margin-top:10px;max-width:560px">Founded in 2018 by Rajeshuni Rajesh, and managed by Danam Sai Vivek. Approx. capacity of 6,000 broiler birds per batch, about 36,000 per year. Coordinates: 18&deg;54'47.8"N 78&deg;37'29.9"E.</p>
+              <a class="btn btn-gold" style="margin-top:18px" href="https://www.google.com/maps/search/?api=1&amp;query=18.913278,78.624972" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -341,9 +432,21 @@
       <div class="container reveal">
         <div class="section-head"><div><span class="kicker">Products and enquiries</span><h2>What can you enquire about?</h2><p class="section-intro">Contact DCL Poultries to confirm which products and quantities are currently available. Availability may vary.</p></div></div>
         <div class="product-grid">
-          <article class="product"><div class="product-image"><img src="images/broiler-strong.webp" alt="Live broiler chickens" loading="lazy"></div><div class="product-body"><h3>Live broiler birds</h3><p>Ask about available live bird stock, approximate weights, quantity and current farm rate.</p><a class="text-link" href="https://wa.me/918309611593?text=Hello%20DCL%20Poultries%2C%20I%20would%20like%20to%20enquire%20about%20live%20broiler%20birds.">Enquire on WhatsApp ↗</a></div></article>
-          <article class="product"><div class="product-image"><img src="images/dressed-chicken.webp" alt="Dressed chicken product" loading="lazy"></div><div class="product-body"><h3>Dressed chicken</h3><p>Ask whether dressed chicken is available, and confirm the cut, quantity and price before ordering.</p><a class="text-link" href="https://wa.me/918309611593?text=Hello%20DCL%20Poultries%2C%20I%20would%20like%20to%20enquire%20about%20dressed%20chicken.">Enquire on WhatsApp ↗</a></div></article>
-          <article class="product"><div class="product-image"><img src="images/bulk-order.webp" alt="Bulk poultry order" loading="lazy"></div><div class="product-body"><h3>Wholesale and bulk enquiries</h3><p>Retailers and bulk buyers can share their required quantity and delivery or collection location.</p><a class="text-link" href="#contact">Send an enquiry ↗</a></div></article>
+          <article class="product"><div class="product-image"><img src="images/broiler-eating.webp" alt="Live broiler chickens" loading="lazy"></div><div class="product-body"><h3>Live broiler birds</h3><p>Ask about available live bird stock, approximate weights, quantity and current farm rate.</p><a class="text-link" href="https://wa.me/918309611593?text=Hello%20DCL%20Poultries%2C%20I%20would%20like%20to%20enquire%20about%20live%20broiler%20birds.">Enquire on WhatsApp ↗</a></div></article>
+          <article class="product"><div class="product-image"><img src="images/dressed-drumsticks.webp" alt="Dressed chicken product" loading="lazy"></div><div class="product-body"><h3>Dressed chicken</h3><p>Ask whether dressed chicken is available, and confirm the cut, quantity and price before ordering.</p><a class="text-link" href="https://wa.me/918309611593?text=Hello%20DCL%20Poultries%2C%20I%20would%20like%20to%20enquire%20about%20dressed%20chicken.">Enquire on WhatsApp ↗</a></div></article>
+          <article class="product"><div class="product-image"><img src="images/bulk-chicks.webp" alt="Bulk poultry order" loading="lazy"></div><div class="product-body"><h3>Wholesale and bulk enquiries</h3><p>Retailers and bulk buyers can share their required quantity and delivery or collection location.</p><a class="text-link" href="#contact">Send an enquiry ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container reveal">
+        <div class="section-head"><div><span class="kicker">From our farms</span><h2>A closer look at the birds.</h2></div></div>
+        <div class="gallery-grid">
+          <img src="images/chick-feeder.webp" alt="Chicks beside a feeder" loading="lazy">
+          <img src="images/chicks-closeup.webp" alt="Close-up of day-old chicks" loading="lazy">
+          <img src="images/chick-drinker.webp" alt="Chicks drinking from a nipple drinker" loading="lazy">
+          <img src="images/chicken-share.webp" alt="Sharing a cooked chicken" loading="lazy">
         </div>
       </div>
     </section>
@@ -373,25 +476,40 @@
 
     <section id="lease">
       <div class="container reveal">
-        <div class="lease-panel">
+        <div class="section-head"><div><span class="kicker">Farm leasing opportunities</span><h2>Both farms are available for annual lease.</h2></div></div>
+        <div class="lease-panel" style="margin-bottom:24px">
           <div class="lease-image"><img src="images/lease-farm.webp" alt="DCL Poultries open-shed farm space available for lease" loading="lazy"></div>
           <div class="lease-copy">
-            <span class="kicker">Farm leasing opportunity</span>
-            <h2>Open-shed poultry farm available for annual lease.</h2>
-            <p>DCL Poultries has one large poultry farm space at Thurat, Nizamabad, with a stated capacity of approximately 8,000 broiler birds. Contact the owners to discuss the farm, facilities, terms and arrange a visit.</p>
+            <span class="kicker">DCL Poultries &middot; Thurat, Nizamabad</span>
+            <h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Open-shed poultry farm available for annual lease.</h2>
+            <p>DCL Poultries has one large poultry farm space at Thurat, Nizamabad, with a stated capacity of approximately 8,000 broiler birds per batch. Contact the owners to discuss the farm, facilities, terms and arrange a visit.</p>
             <div class="lease-price"><strong>₹3,50,000</strong><span>Annual lease amount · subject to agreement</span></div>
             <p><strong>Lease duration:</strong> Minimum one year, as previously stated by the business.</p>
-            <p><strong>Farm details:</strong> The existing website states that water, electricity and equipment are provided. Please confirm the exact inventory, condition and terms directly with the owners.</p>
+            <p><strong>Farm details:</strong> Water, electricity and equipment are provided. Please confirm the exact inventory, condition and terms directly with the owners.</p>
             <a class="btn btn-green" href="https://wa.me/919963621071?text=Hello%2C%20I%20am%20interested%20in%20the%20DCL%20Poultries%20annual%20farm%20lease.%20Please%20share%20the%20details.">Enquire about farm lease ↗</a>
-            <div class="provider-strip">
-              <strong>Chick supply / provider information</strong>
-              <p>The previous website lists the following provider brands. Confirm the current supply and supervision relationship before relying on it.</p>
-              <div class="provider-logos">
-                <img src="images/provider-suguna.webp" alt="Suguna" loading="lazy">
-                <img src="images/provider-vencobb.webp" alt="VenCobb" loading="lazy">
-                <img src="images/provider-ib.webp" alt="IB Group" loading="lazy">
-              </div>
-            </div>
+          </div>
+        </div>
+        <div class="lease-panel">
+          <div class="lease-image">
+            <img src="images/farm-shed.webp" alt="Open-sided poultry shed, representative photo" loading="lazy">
+          </div>
+          <div class="lease-copy">
+            <span class="kicker">Rajeshuni Rajesh Poultry Farm &middot; Thimmapur, Jagtial</span>
+            <h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Open-shed poultry farm available for annual lease.</h2>
+            <p>This farm, founded by Rajeshuni Rajesh in 2018 and managed by Danam Sai Vivek, has a stated capacity of approximately 6,000 broiler birds per batch. Contact us to discuss the farm, facilities, terms and arrange a visit.</p>
+            <div class="lease-price"><strong>₹2,50,000</strong><span>Annual lease amount · subject to agreement</span></div>
+            <p><strong>Lease duration:</strong> As agreed with the farm, same terms model as DCL Poultries.</p>
+            <a class="btn btn-green" href="https://wa.me/919963621071?text=Hello%2C%20I%20am%20interested%20in%20the%20Rajeshuni%20Rajesh%20Poultry%20Farm%20annual%20lease.%20Please%20share%20the%20details.">Enquire about farm lease ↗</a>
+            <p class="muted-small" style="margin-top:12px">The photo shown is a representative open-shed photo, not an actual photo of this farm.</p>
+          </div>
+        </div>
+        <div class="provider-strip">
+          <strong>Chick supply / provider information</strong>
+          <p>Both farms receive chicks from, and are raised under the guidance and supervision of, the following providers.</p>
+          <div class="provider-logos">
+            <img src="images/provider-suguna.webp" alt="Suguna" loading="lazy">
+            <img src="images/provider-vencobb.webp" alt="VenCobb" loading="lazy">
+            <img src="images/provider-ib.webp" alt="IB Group" loading="lazy">
           </div>
         </div>
       </div>
@@ -417,23 +535,32 @@
           <div>
             <span class="kicker" style="color:var(--lime)">Get in touch</span>
             <h2>Let's discuss your poultry requirements.</h2>
-            <p>Call before visiting so the farm can confirm stock, current rates and availability.</p>
+            <p>Email us for any enquiry, or call before visiting so we can confirm stock, current rates and availability.</p>
             <div class="contact-details">
+              <div><small>Email (preferred)</small><a href="mailto:dclpoultrys@gmail.com">dclpoultrys@gmail.com</a></div>
               <div><small>Phone / WhatsApp</small><a href="tel:+918309611593">+91 83096 11593</a></div>
               <div><small>Farm lease contact</small><a href="tel:+919963621071">+91 99636 21071</a></div>
-              <div><small>Email</small><a href="mailto:dclpoultrys@gmail.com">dclpoultrys@gmail.com</a></div>
-              <div><small>Address</small><span>DCL Poultries, Thurat, Yergatla, Nizamabad, Telangana 503225</span></div>
+              <div><small>DCL Poultries address</small><span>Thurat, Yergatla, Nizamabad, Telangana 503225</span></div>
+              <div><small>Rajeshuni Rajesh Poultry Farm address</small><span>Thimmapur, Ibrahimpatnam, Jagtial, Telangana 505327</span></div>
             </div>
             <div class="hero-actions">
-              <a class="btn btn-gold" href="https://maps.google.com/?cid=3457932941178781851" target="_blank" rel="noopener">Open Google Maps ↗</a>
-              <a class="btn btn-light" href="https://wa.me/918309611593?text=Hello%20DCL%20Poultries%2C%20I%20have%20an%20enquiry.">WhatsApp us</a>
+              <a class="btn btn-gold" href="mailto:dclpoultrys@gmail.com">Email us</a>
+              <a class="btn btn-light" href="https://maps.google.com/?cid=3457932941178781851" target="_blank" rel="noopener">DCL Poultries on Maps ↗</a>
+              <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=18.913278,78.624972" target="_blank" rel="noopener">Rajeshuni Rajesh Farm on Maps ↗</a>
             </div>
           </div>
           <div>
             <h3 style="font-size:1.55rem;margin-bottom:8px">Send a quick enquiry</h3>
-            <p style="font-size:.88rem">This form opens WhatsApp with your enquiry details. It does not store information on this website.</p>
+            <p style="font-size:.88rem">Send this by email, or continue to WhatsApp instead. Nothing is stored on this website.</p>
             <form class="enquiry-form" id="enquiryForm">
               <label>Your name<input name="name" autocomplete="name" required placeholder="Enter your name"></label>
+              <label>Which farm is this about?
+                <select name="farm">
+                  <option value="">Either / not sure</option>
+                  <option>DCL Poultries, Thurat, Nizamabad</option>
+                  <option>Rajeshuni Rajesh Poultry Farm, Thimmapur, Jagtial</option>
+                </select>
+              </label>
               <label>What are you enquiring about?
                 <select name="topic" required>
                   <option value="">Choose an enquiry</option>
@@ -445,8 +572,11 @@
                 </select>
               </label>
               <label>Quantity / requirements<textarea name="message" placeholder="Tell us the quantity, location or details you need"></textarea></label>
-              <button class="btn btn-gold" type="submit">Continue to WhatsApp ↗</button>
-              <p class="form-note">By continuing, WhatsApp will open with the details you entered so you can send the message.</p>
+              <div class="hero-actions">
+                <button class="btn btn-gold" type="submit" name="channel" value="email">Send by email ↗</button>
+                <button class="btn btn-light" type="submit" name="channel" value="whatsapp">Continue to WhatsApp ↗</button>
+              </div>
+              <p class="form-note">By continuing, your email app or WhatsApp will open with the details you entered so you can send the message.</p>
             </form>
           </div>
         </div>
@@ -454,15 +584,34 @@
     </section>
   </main>
 
+  <section id="legal">
+    <div class="container reveal">
+      <div class="section-head"><div><span class="kicker">Legal &amp; careers</span><h2 style="font-size:clamp(1.7rem,3vw,2.4rem)">Terms, and joining the team.</h2></div></div>
+      <div class="faq-grid">
+        <details>
+          <summary>Terms of use</summary>
+          <p>Information on this website &mdash; rates, capacity, production, revenue estimates and lease terms &mdash; is supplied by DCL Poultries and may change without notice. It is provided for general information only and is not a binding offer; confirm current figures and terms directly with us before relying on them. This is a general disclaimer, not a full legal terms-of-use document; for anything requiring legal certainty, please contact us or consult a lawyer.</p>
+        </details>
+        <details>
+          <summary>Careers</summary>
+          <p>Interested in working at DCL Poultries or the Rajeshuni Rajesh Poultry Farm? Email <a href="mailto:dclpoultrys@gmail.com" style="color:var(--forest);font-weight:700">dclpoultrys@gmail.com</a> with your details and the role you're interested in, and we'll get back to you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container footer-inner">
       <span><strong>DCL Poultries</strong> · Thurat, Nizamabad, Telangana</span>
       <span><a href="tel:+918309611593">+91 83096 11593</a> · <a href="mailto:dclpoultrys@gmail.com">dclpoultrys@gmail.com</a></span>
+      <span><a href="#legal">Terms</a> · <a href="#legal">Careers</a> · <a href="https://www.linkedin.com/company/dcl-poultries/" target="_blank" rel="noopener">LinkedIn</a></span>
       <span>© <span id="year"></span> DCL Poultries. All rights reserved.</span>
     </div>
   </footer>
 
-  <a class="floating-wa" href="https://wa.me/918309611593?text=Hello%20DCL%20Poultries%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with DCL Poultries on WhatsApp">✆</a>
+  <a class="floating-wa" href="https://wa.me/918309611593?text=Hello%20DCL%20Poultries%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with DCL Poultries on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-1.9 1.9z"/></svg>
+  </a>
 
   <script>
     // Mobile navigation
@@ -497,15 +646,65 @@
       revealItems.forEach(item => item.classList.add('visible'));
     }
 
-    // WhatsApp enquiry form: user reviews and sends the prefilled message in WhatsApp.
+    // Hero slider
+    (function () {
+      const slider = document.getElementById('heroSlider');
+      const slides = slider.querySelectorAll('.hero-image');
+      const dotsWrap = document.getElementById('heroDots');
+      let index = 0;
+      let timer;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Show photo ${i + 1}`);
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => show(i, true));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = dotsWrap.querySelectorAll('button');
+
+      function show(i, manual) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => s.classList.toggle('active', n === index));
+        dots.forEach((d, n) => d.classList.toggle('active', n === index));
+        if (manual) restart();
+      }
+      function next() { show(index + 1); }
+      function prev() { show(index - 1); }
+      function restart() {
+        clearInterval(timer);
+        if (!reduceMotion) timer = setInterval(next, 5000);
+      }
+
+      document.getElementById('heroNext').addEventListener('click', () => show(index + 1, true));
+      document.getElementById('heroPrev').addEventListener('click', () => show(index - 1, true));
+      restart();
+    })();
+
+    // Enquiry form: user reviews and sends the prefilled message by email or WhatsApp.
     document.getElementById('enquiryForm').addEventListener('submit', event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const name = String(data.get('name') || '').trim();
+      const farm = String(data.get('farm') || '').trim();
       const topic = String(data.get('topic') || '').trim();
       const message = String(data.get('message') || '').trim();
-      const text = `Hello DCL Poultries,\nMy name is ${name}.\nEnquiry: ${topic}\nRequirements: ${message || 'Please share more details.'}`;
-      window.open(`https://wa.me/918309611593?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      const channel = event.submitter ? event.submitter.value : 'email';
+      const bodyLines = [
+        `Hello,`,
+        `My name is ${name}.`,
+        farm ? `Farm: ${farm}` : '',
+        `Enquiry: ${topic}`,
+        `Requirements: ${message || 'Please share more details.'}`
+      ].filter(Boolean);
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/918309611593?text=${encodeURIComponent(bodyLines.join('\n'))}`, '_blank', 'noopener');
+      } else {
+        const subject = `DCL Poultries enquiry: ${topic || 'General'}`;
+        window.location.href = `mailto:dclpoultrys@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      }
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
